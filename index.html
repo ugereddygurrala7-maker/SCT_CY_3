@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Check password strength in real-time, get safety improvements, and generate strong custom passwords with this offline-ready cyber tool.">
+    <title>ShieldPass // Cybersecurity Password Strength Checker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Link Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Navigation / Header -->
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span class="logo-text">Shield<span class="accent-text">Pass</span></span>
+            </div>
+            
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark/light mode" title="Toggle Theme">
+                    <!-- Sun Icon (shown in dark theme) -->
+                    <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon Icon (shown in light theme) -->
+                    <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-grid">
+            
+            <!-- COLUMN 1: PASSWORD CHECKER -->
+            <section class="card checker-card" aria-labelledby="checker-title">
+                <div class="card-header">
+                    <h2 id="checker-title">Password Evaluator</h2>
+                    <p class="card-subtitle">Analyze your password security levels in real-time</p>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-wrapper">
+                    <div class="input-field-container">
+                        <input type="password" id="password-input" placeholder="Enter your password" aria-label="Password Input" autocomplete="off" spellcheck="false">
+                        <div class="input-controls">
+                            <button id="toggle-visibility" class="input-action-btn" aria-label="Show password" title="Show Password">
+                                <svg class="eye-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                <svg class="eye-off-icon hide" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                                    <line x1="1" y1="1" x2="23" y2="23"></line>
+                                </svg>
+                            </button>
+                            <button id="reset-input" class="input-action-btn" aria-label="Clear input" title="Clear Password">
+                                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Score and Strength Metres -->
+                <div class="metrics-container">
+                    <div class="metrics-header">
+                        <span class="label">Strength: <strong id="strength-label">Very Weak</strong></span>
+                        <span id="strength-score" class="score-display">0%</span>
+                    </div>
+                    <!-- Segmented Strength Meter -->
+                    <div class="strength-bar-container">
+                        <div id="strength-bar" class="strength-bar-progress"></div>
+                    </div>
+                </div>
+
+                <!-- Cracking Time Estimation Box -->
+                <div class="crack-time-box">
+                    <div class="crack-time-info">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="info-icon">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span class="info-label">Estimated Time to Crack:</span>
+                    </div>
+                    <span id="crack-time-value" class="crack-time-display">Instantly</span>
+                </div>
+
+                <!-- Live Checklist -->
+                <div class="checklist-section">
+                    <h3>Requirements</h3>
+                    <ul class="checklist" id="checklist">
+                        <li id="req-length" class="checklist-item">
+                            <span class="status-icon">
+                                <svg class="circle-svg" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                </svg>
+                                <svg class="check-svg hide" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span class="text">At least 8 characters</span>
+                        </li>
+                        <li id="req-uppercase" class="checklist-item">
+                            <span class="status-icon">
+                                <svg class="circle-svg" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                </svg>
+                                <svg class="check-svg hide" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span class="text">Contains uppercase letter (A-Z)</span>
+                        </li>
+                        <li id="req-lowercase" class="checklist-item">
+                            <span class="status-icon">
+                                <svg class="circle-svg" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                </svg>
+                                <svg class="check-svg hide" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span class="text">Contains lowercase letter (a-z)</span>
+                        </li>
+                        <li id="req-number" class="checklist-item">
+                            <span class="status-icon">
+                                <svg class="circle-svg" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                </svg>
+                                <svg class="check-svg hide" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span class="text">Contains number (0-9)</span>
+                        </li>
+                        <li id="req-special" class="checklist-item">
+                            <span class="status-icon">
+                                <svg class="circle-svg" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                </svg>
+                                <svg class="check-svg hide" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span class="text">Contains special character (!@#...)</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- COLUMN 2: GENERATOR & SUGGESTIONS -->
+            <div class="secondary-column">
+                
+                <!-- Generator Card -->
+                <section class="card generator-card" aria-labelledby="generator-title">
+                    <div class="card-header">
+                        <h2 id="generator-title">Password Generator</h2>
+                        <p class="card-subtitle">Instantly generate cryptographically secure passwords</p>
+                    </div>
+
+                    <!-- Output Area -->
+                    <div class="generator-output-container">
+                        <div id="generated-password-display" class="generated-password-box placeholder-style" tabindex="0">
+                            Click Generate below
+                        </div>
+                        <button id="copy-password-btn" class="icon-btn copy-btn" aria-label="Copy password to clipboard" title="Copy Password" disabled>
+                            <svg class="clipboard-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <svg class="check-copied-icon hide" viewBox="0 0 24 24" width="20" height="20" stroke="#2ed573" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Sliders & Options -->
+                    <div class="generator-settings">
+                        <!-- Length Slider -->
+                        <div class="setting-row range-setting">
+                            <div class="setting-label-group">
+                                <span>Length:</span>
+                                <span id="length-value" class="setting-value-badge">16</span>
+                            </div>
+                            <input type="range" id="length-slider" min="8" max="32" value="16" aria-label="Password length slider">
+                        </div>
+
+                        <!-- Checkbox Grid -->
+                        <div class="checkbox-grid">
+                            <label class="switch-container">
+                                <span class="switch-label">Uppercase (A-Z)</span>
+                                <input type="checkbox" id="gen-uppercase" checked>
+                                <span class="slider-switch"></span>
+                            </label>
+                            
+                            <label class="switch-container">
+                                <span class="switch-label">Lowercase (a-z)</span>
+                                <input type="checkbox" id="gen-lowercase" checked>
+                                <span class="slider-switch"></span>
+                            </label>
+                            
+                            <label class="switch-container">
+                                <span class="switch-label">Numbers (0-9)</span>
+                                <input type="checkbox" id="gen-numbers" checked>
+                                <span class="slider-switch"></span>
+                            </label>
+                            
+                            <label class="switch-container">
+                                <span class="switch-label">Special Characters</span>
+                                <input type="checkbox" id="gen-special" checked>
+                                <span class="slider-switch"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button id="generate-btn" class="primary-btn">
+                        <span>Generate Password</span>
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="btn-icon">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                    </button>
+                </section>
+
+                <!-- Suggestions Card -->
+                <section class="card suggestions-card" aria-labelledby="suggestions-title">
+                    <div class="card-header">
+                        <h2 id="suggestions-title">Improvement Tips</h2>
+                        <p class="card-subtitle">Dynamic recommendations to harden your credentials</p>
+                    </div>
+                    <div class="suggestions-body">
+                        <ul id="suggestions-list" class="suggestions-list">
+                            <!-- Populated dynamically via JS -->
+                            <li class="suggestion-placeholder">Enter a password to receive security recommendations.</li>
+                        </ul>
+                    </div>
+                </section>
+                
+            </div>
+            
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 ShieldPass. Built with premium client-side cryptography. Zero server tracking.</p>
+            <div class="footer-links">
+                <a href="#about" class="footer-link" id="about-btn">Security Standards</a>
+                <span class="footer-dot">•</span>
+                <a href="https://owasp.org/www-community/password-special-characters" target="_blank" rel="noopener noreferrer" class="footer-link">OWASP Guidelines</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Security Info Modal -->
+    <div id="info-modal" class="modal-overlay hide" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <button id="modal-close" class="modal-close-btn" aria-label="Close modal">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <h2 id="modal-title">Security & Cryptography Standards</h2>
+            <div class="modal-content">
+                <p>ShieldPass is built on modern local security standards. We prioritize your privacy and follow recommendations laid out by safety institutions:</p>
+                
+                <h3>Entropy Evaluation</h3>
+                <p>We measure strength using information theory concepts. The crack time calculation uses the character pool entropy equation:</p>
+                <code class="formula-block">H = L * log₂ ( R )</code>
+                <p>where <strong>L</strong> is the character length and <strong>R</strong> is the size of the set of characters. An offline attacker utilizing high-capacity mining rigs is modeled at a cracking throughput of <strong>10,000,000,000 attempts/second</strong>.</p>
+                
+                <h3>Generator Safeguard</h3>
+                <p>The password generator uses the browser's native <code>crypto.getRandomValues()</code> API. This provides a cryptographically secure pseudo-random number generator (CSPRNG), making generated strings mathematically resistant to prediction algorithms.</p>
+                
+                <h3>No Data Transfers</h3>
+                <p>No networks are queried. All computations, analysis, and generation happen exclusively inside your browser's local sandbox, ensuring zero interception risk.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="script.js"></script>
+</body>
+</html>
